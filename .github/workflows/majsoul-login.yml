@@ -1,4 +1,4 @@
-name: Majsoul-Login
+name: Majsoul Daily Login
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   login:
-    name: Majsoul-Login
+    name: Login to Majsoul
     runs-on: ubuntu-24.04
 
     steps:
@@ -18,13 +18,15 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Install Playwright
         run: |
-          python -m pip install playwright
+          python -m pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Majsoul login
+      - name: Login to Majsoul
         run: python majsoul-login.py "${{ secrets.MAJSOUL_EMAIL }}" "${{ secrets.MAJSOUL_PASSWD }}"
 
       - name: Upload screenshots
