@@ -12,4 +12,6 @@
 
    ![enable-GitHub-Actions-workflow](https://user-images.githubusercontent.com/90035785/224888848-be15ba52-1892-4a2b-9cef-b321b9a25165.jpg)
 
-配置完成后，任务会在每天 UTC+8 05:00 自动运行，也可以通过 **Run workflow** 手动执行。运行结束后，可在对应任务的 **Artifacts** 中下载登录过程截图。
+配置完成后，任务会在每天 UTC+8 05:00 自动运行，也可以通过 **Run workflow** 手动执行。
+
+运行结束后，可在对应任务的 **Artifacts** 中下载登录过程截图。
