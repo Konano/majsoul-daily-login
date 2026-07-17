@@ -1,0 +1,37 @@
+name: Majsoul-Login
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 21 * * *" # 05:00 in UTC+8
+
+jobs:
+  login:
+    name: Majsoul-Login
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install Playwright
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Majsoul login
+        run: python majsoul-login.py "${{ secrets.MAJSOUL_EMAIL }}" "${{ secrets.MAJSOUL_PASSWD }}"
+
+      - name: Upload screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: majsoul-login-screenshots
+          path: screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
