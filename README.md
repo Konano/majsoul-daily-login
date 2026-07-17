@@ -15,3 +15,7 @@
 配置完成后，任务会在每天 UTC+8 05:00 自动运行，也可以通过 **Run workflow** 手动执行。
 
 运行结束后，可在对应任务的 **Artifacts** 中下载登录过程截图。
+
+## 致谢
+
+参考 [liqwang/majsoul-login](https://github.com/liqwang/majsoul-login) 实现。
